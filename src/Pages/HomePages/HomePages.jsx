@@ -4,6 +4,7 @@ import Main from '../../Components/Main/Main';
 import Work from '../../Components/Work/Work';
 import Features from '../../Components/Features/Features';
 import Benefit from '../../Components/Benefit/Benefit';
+import CertificateSection from "../../Components/CertificateSection/CertificateSection";
 const HomePages = () => {
   return (
     <div>
@@ -12,6 +13,7 @@ const HomePages = () => {
          <Features/>
          <Benefit/>
          <Work/>
+         <CertificateSection/>
     </div>
   )
 }
