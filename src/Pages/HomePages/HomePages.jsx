@@ -5,6 +5,7 @@ import Work from '../../Components/Work/Work';
 import Features from '../../Components/Features/Features';
 import Benefit from '../../Components/Benefit/Benefit';
 import CertificateSection from "../../Components/CertificateSection/CertificateSection";
+import TeamSection from '../../Components/TeamSection/TeamSection';
 const HomePages = () => {
   return (
     <div>
@@ -14,6 +15,7 @@ const HomePages = () => {
          <Benefit/>
          <Work/>
          <CertificateSection/>
+         <TeamSection/>
     </div>
   )
 }
