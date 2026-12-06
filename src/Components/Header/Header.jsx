@@ -1,69 +1,73 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import Logo from './images/logo.png';
-import './Header.css';
+import React, { useState } from "react";
+import logo from "../../assets/logo.png";
 
 const Header = () => {
+  const [activeNav, setActiveNav] = useState("Home");
+
+  const navItems = ["Home", "Menu", "Events", "About us"];
+
   return (
-    <header className="header">
-      <div className="container">
-        <div className="header-container">
-          <div className="header-left">
-            <Link to="/" className="header-logo">
-              <img src={Logo} alt="Createx" />
-            </Link>
+    <header className="w-full bg-[#1C0C00] py-6">
+      <div className="mx-auto flex max-w-[1250px] items-center justify-between px-4 sm:px-6">
+        {/* Logo */}
+        <a href="/" className="flex items-center">
+          <img
+            src={logo}
+            alt="pizzashop"
+            className="h-7 w-auto object-contain"
+          />
+        </a>
 
-            <nav className="header-nav">
-              <ul className="header-list">
-                <li className="header-item">
-                  <Link to="/about" className="header-link">About Us</Link>
-                </li>
-                <li className="header-item">
-                  <Link to="/courses" className="header-link">Courses</Link>
-                </li>
-                <li className="header-item">
-                  <Link to="/events" className="header-link">Events</Link>
-                </li>
-                <li className="header-item">
-                  <Link to="/blog" className="header-link">Blog</Link>
-                </li>
-                <li className="header-item">
-                  <Link to="/contacts" className="header-link">Contacts</Link>
-                </li>
-              </ul>
-            </nav>
-          </div>
-
-          <div className="header-right">
-            <button type="button" className="header-btn">
-              Get consultation
-            </button>
-
-            <Link to="/login" className="header-auth">
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 20 20"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
+        <nav className="hidden items-center gap-12 md:flex lg:gap-16">
+          {navItems.map((item) => {
+            const isActive = activeNav === item;
+            return (
+              <button
+                key={item}
+                onClick={() => setActiveNav(item)}
+                className={`relative cursor-pointer text-[16px] font-normal transition-colors duration-200 ${
+                  isActive
+                    ? "bg-gradient-to-r from-[#FF9C2A] to-[#FF5D29] bg-clip-text text-transparent"
+                    : "text-[#A3A3A3] hover:text-white"
+                }`}
               >
-                <circle
-                  cx="10"
-                  cy="6.2"
-                  r="3.1"
-                  stroke="#424551"
-                  strokeWidth="1.5"
-                />
-                <path
-                  d="M3.8 16.5C4.5 13.7 6.9 12 10 12C13.1 12 15.5 13.7 16.2 16.5"
-                  stroke="#424551"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                />
-              </svg>
-              <span>Log in / Register</span>
-            </Link>
-          </div>
+                {item}
+                {isActive && (
+                  <span className="absolute -bottom-2.5 left-1/2 h-[5px] w-[5px] -translate-x-1/2 rounded-full bg-gradient-to-r from-[#FF9C2A] to-[#FF5D29]" />
+                )}
+              </button>
+            );
+          })}
+        </nav>
+
+
+        <div className="flex items-center gap-5">
+          <button
+            type="button"
+            className="h-[40px] w-[140px] cursor-pointer rounded-full bg-gradient-to-r from-[#FF9C2A] to-[#FF5D29] text-[15px] font-medium text-white shadow-[0_6px_20px_rgba(255,115,41,0.3)] transition-transform duration-200 hover:scale-105 active:scale-95"
+          >
+            Log in
+          </button>
+
+          <button
+            type="button"
+            aria-label="Cart"
+            className="flex h-[40px] w-[40px] cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[#FF9C2A] to-[#FF5D29] text-white shadow-[0_6px_20px_rgba(255,115,41,0.3)] transition-transform duration-200 hover:scale-105 active:scale-95"
+          >
+            <svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M6 7h12l1 12H5L6 7z" />
+              <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+            </svg>
+          </button>
         </div>
       </div>
     </header>
